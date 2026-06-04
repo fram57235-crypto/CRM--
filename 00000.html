@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ARAL CRM PRO</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+html{
+scroll-behavior:smooth;
+}
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#06b6d4;
+border-radius:20px;
+}
+
+body{
+overflow-x:hidden;
+}
+</style>
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 text-white min-h-screen font-sans">
+
+<!-- LOGIN -->
+
+<div id="login-screen" class="fixed inset-0 bg-black/90 backdrop-blur-xl z-50 flex items-center justify-center p-5">
+
+<div class="w-full max-w-md bg-white/5 border border-white/10 rounded-[35px] p-8 shadow-2xl">
+
+<h1 class="text-4xl font-black text-center text-cyan-400 mb-3">
+ARAL CRM
+</h1>
+
+<p class="text-center text-slate-400 mb-8">
+Введите пароль администратора
+</p>
+
+<input
+id="login-password"
+type="password"
+placeholder="Введите пароль"
+class="w-full bg-black/30 border border-white/10 rounded-2xl px-5 py-4 outline-none mb-5 text-white"
+/>
+
+<button
+id="login-btn"
+class="w-full bg-cyan-500 hover:bg-cyan-400 transition py-4 rounded-2xl font-black text-lg"
+>
+ВОЙТИ
+</button>
+
+<p id="login-error" class="hidden text-red-400 text-center mt-4">
+Неверный пароль
+</p>
+
+<div class="text-center mt-6 text-slate-500 text-sm">
+Пароль: aral123
+</div>
+
+</div>
+
+</div>
+
+<!-- HEADER -->
+
+<header class="sticky top-0 z-40 border-b border-white/10 bg-black/30 backdrop-blur-xl">
+
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-5 flex items-center justify-between gap-5">
+
+<div>
+
+<h1 class="text-2xl md:text-4xl font-black tracking-wider text-cyan-400">
+ARAL CRM PRO
+</h1>
+
+<p class="text-slate-400 text-sm md:text-base">
+CRM система ресторана
+</p>
+
+</div>
+
+<div class="flex gap-3 flex-wrap">
+
+<button
+id="theme-btn"
+class="bg-white/10 hover:bg-white/20 border border-white/10 px-5 py-3 rounded-2xl font-bold transition"
+>
+Тема
+</button>
+
+<button
+id="crm-btn"
+class="bg-cyan-500 hover:bg-cyan-400 px-5 py-3 rounded-2xl font-bold transition"
+>
+CRM
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20 grid lg:grid-cols-2 gap-10 items-center">
+
+<div>
+
+<div class="inline-block px-5 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-300 mb-6">
+CRM нового поколения
+</div>
+
+<h2 class="text-4xl md:text-6xl font-black leading-tight">
+Умная CRM
+<span class="text-cyan-400 block">
+для ресторана
+</span>
+</h2>
+
+<p class="text-slate-300 mt-6 text-lg leading-relaxed">
+Полное управление рестораном, официантами, кассой, клиентами и бронированиями.
+</p>
+
+<div class="flex flex-wrap gap-4 mt-8">
+
+<button
+id="scroll-btn"
+class="bg-cyan-500 hover:bg-cyan-400 px-7 py-4 rounded-2xl font-black transition"
+>
+Запустить CRM
+</button>
+
+<button
+id="demo-btn"
+class="border border-white/10 bg-white/5 hover:border-cyan-400 px-7 py-4 rounded-2xl transition"
+>
+Демо
+</button>
+
+</div>
+
+</div>
+
+<div class="bg-white/5 border border-white/10 rounded-[35px] p-6 md:p-8">
+
+<div class="flex justify-between items-center mb-8">
+
+<div>
+
+<p class="text-slate-400">
+Общий доход
+</p>
+
+<h3 id="total-income" class="text-4xl md:text-6xl font-black">
+$0
+</h3>
+
+</div>
+
+<div class="bg-cyan-500/20 text-cyan-300 px-5 py-3 rounded-2xl font-bold">
++24%
+</div>
+
+</div>
+
+<div class="grid grid-cols-2 gap-4">
+
+<div class="bg-black/20 rounded-3xl p-5">
+
+<p class="text-slate-400">
+Клиенты
+</p>
+
+<h4 id="clients-count" class="text-3xl font-black text-cyan-300">
+0
+</h4>
+
+</div>
+
+<div class="bg-black/20 rounded-3xl p-5">
+
+<p class="text-slate-400">
+Бронирования
+</p>
+
+<h4 id="booking-count" class="text-3xl font-black text-cyan-300">
+0
+</h4>
+
+</div>
+
+<div class="bg-black/20 rounded-3xl p-5">
+
+<p class="text-slate-400">
+Касса
+</p>
+
+
+<h4 id="cash-income" class="text-3xl font-black text-green-400">
+$100
+</h4>
+
+</div>
+
+<div class="bg-black/20 rounded-3xl p-5">
+
+<p class="text-slate-400">
+Свободно
+</p>
+
+<h4 class="text-3xl font-black text-cyan-300">
+12
+</h4>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CARDS -->
+
+<section class="max-w-7xl mx-auto px-4 md:px-8 py-10">
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+<!-- WAITERS -->
+
+<div class="bg-white/5 border border-white/10 rounded-[35px] p-6">
+
+<h3 class="text-2xl font-black mb-5">
+Официанты
+</h3>
+
+<div id="waiters-list" class="space-y-3">
+
+<div class="bg-black/20 rounded-2xl p-4 flex justify-between">
+<span>Азамат</span>
+<span class="text-green-400">Онлайн</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- KITCHEN -->
+
+<div class="bg-white/5 border border-white/10 rounded-[35px] p-6">
+
+<h3 class="text-2xl font-black mb-5">
+Кухня
+</h3>
+
+<div id="kitchen-list" class="space-y-3 text-slate-300">
+
+<p>• 4 заказа готовятся</p>
+
+</div>
+
+</div>
+
+<!-- NOTIFICATIONS -->
+
+<div class="bg-white/5 border border-white/10 rounded-[35px] p-6">
+
+<h3 class="text-2xl font-black mb-5">
+Уведомления
+</h3>
+
+<div id="notification-list" class="space-y-3 text-slate-300">
+
+<p>🔔 Новый заказ</p>
+
+</div>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border border-cyan-400/20 rounded-[35px] p-6">
+
+<h3 class="text-2xl font-black mb-5">
+Поиск
+</h3>
+
+<input
+id="search-input"
+type="text"
+placeholder="Поиск клиента..."
+class="w-full bg-black/20 border border-white/10 rounded-2xl px-4 py-4 outline-none mb-5"
+/>
+
+<div id="search-results" class="space-y-3"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BOOKINGS -->
+
+<section id="crm-section" class="max-w-7xl mx-auto px-4 md:px-8 py-10">
+
+<div class="bg-white/5 border border-white/10 rounded-[35px] overflow-hidden">
+
+<div class="p-6 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+
+<div>
+
+<h3 class="text-3xl font-black">
+Бронирования
+</h3>
+
+<p class="text-slate-400">
+Все заявки клиентов
+</p>
+
+</div>
+
+<div class="flex gap-3 flex-wrap">
+
+<button
+id="add-booking-btn"
+class="bg-cyan-500 hover:bg-cyan-400 px-5 py-3 rounded-2xl font-bold transition"
+>
++ Добавить
+</button>
+
+<button
+id="clear-btn"
+class="bg-red-500 hover:bg-red-400 px-5 py-3 rounded-2xl font-bold transition"
+>
+Очистить
+</button>
+
+</div>
+
+</div>
+
+<div class="overflow-x-auto">
+
+<table class="w-full min-w-[700px]">
+
+<thead class="bg-black/20">
+
+<tr class="text-slate-400">
+
+<th class="p-5 text-left">Клиент</th>
+<th class="p-5 text-left">Стол</th>
+<th class="p-5 text-left">Дата</th>
+<th class="p-5 text-left">Статус</th>
+<th class="p-5 text-left">Сумма</th>
+<th class="p-5 text-left">Удалить</th>
+
+</tr>
+
+</thead>
+
+<tbody id="bookings-body"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ADMIN -->
+
+<section class="max-w-7xl mx-auto px-4 md:px-8 py-10">
+
+<div class="bg-white/5 border border-white/10 rounded-[35px] p-6 md:p-8">
+
+<h3 class="text-3xl font-black mb-8">
+Панель Управления
+</h3>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+<button
+id="edit-waiters"
+class="bg-cyan-500 hover:bg-cyan-400 py-5 rounded-2xl font-black transition"
+>
+Официанты
+</button>
+
+<button
+id="edit-kitchen"
+class="bg-orange-500 hover:bg-orange-400 py-5 rounded-2xl font-black transition"
+>
+Кухня
+</button>
+
+<button
+id="edit-cash"
+class="bg-green-500 hover:bg-green-400 py-5 rounded-2xl font-black transition"
+>
+Касса
+</button>
+
+<button
+id="edit-notifications"
+class="bg-purple-500 hover:bg-purple-400 py-5 rounded-2xl font-black transition"
+>
+Уведомления
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="border-t border-white/10 mt-20 px-4 py-10 text-center text-slate-500">
+
+<h4 class="text-3xl font-black text-cyan-400">
+ARAL CRM PRO
+</h4>
+
+<p class="mt-3">
+© 2026 Все права защищены
+</p>
+
+</footer>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+
+const ADMIN_PASSWORD = 'aral123';
+
+
+let isAdmin = false;
+
+const bookingsBody = document.getElementById('bookings-body');
+
+const totalIncome = document.getElementById('total-income');
+
+const clientsCount = document.getElementById('clients-count');
+
+const bookingCount = document.getElementById('booking-count');
+
+const searchResults = document.getElementById('search-results');
+
+const searchInput = document.getElementById('search-input');
+
+const waitersList = document.getElementById('waiters-list');
+
+const kitchenList = document.getElementById('kitchen-list');
+
+const notificationList = document.getElementById('notification-list');
+
+const cashIncome = document.getElementById('cash-income');
+function saveWithExpiry(key, value, hours = 24) {
+  const data = {
+    value,
+    expiry: Date.now() + hours * 60 * 60 * 1000
+  };
+
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+function loadWithExpiry(key) {
+  const item = localStorage.getItem(key);
+
+  if (!item) return null;
+
+  const data = JSON.parse(item);
+
+  if (Date.now() > data.expiry) {
+    localStorage.removeItem(key);
+    return null;
+  }
+
+  return data.value;
+}
+
+let waitersData =
+loadWithExpiry('aral-waiters') || [];
+
+let kitchenData =
+loadWithExpiry('aral-kitchen') || [];
+
+let notificationsData =
+loadWithExpiry('aral-notifications') || [];
+
+let cashValue =
+loadWithExpiry('aral-cash') || 5000;
+
+let bookings = JSON.parse(localStorage.getItem('aral-bookings')) || [
+
+{
+guest:'Айбек',
+house:'VIP',
+date:'25 Май',
+status:'Подтверждено',
+price:500
+},
+
+{
+guest:'Алина',
+house:'Стол #4',
+date:'27 Май',
+status:'Ожидание',
+price:300
+}
+
+];
+
+function saveData(){
+
+localStorage.setItem('aral-bookings', JSON.stringify(bookings));
+
+}
+
+function renderBookings(){
+
+bookingsBody.innerHTML='';
+
+let income = 0;
+
+bookings.forEach((booking,index)=>{
+
+income += booking.price;
+
+const tr = document.createElement('tr');
+
+tr.className='border-t border-white/5 hover:bg-white/5 transition';
+
+tr.innerHTML=`
+
+<td class="p-5">${booking.guest}</td>
+
+<td class="p-5">${booking.house}</td>
+
+<td class="p-5">${booking.date}</td>
+
+<td class="p-5">
+<span class="bg-cyan-500/10 text-cyan-300 px-4 py-2 rounded-full">
+${booking.status}
+</span>
+</td>
+
+<td class="p-5 text-green-400 font-black">
+$${booking.price}
+</td>
+
+<td class="p-5">
+
+<button
+class="bg-red-500 hover:bg-red-400 px-4 py-2 rounded-xl transition"
+onclick="deleteBooking(${index})"
+>
+Удалить
+</button>
+
+</td>
+
+`;
+
+bookingsBody.appendChild(tr);
+
+});
+
+totalIncome.innerText='$'+income;
+
+clientsCount.innerText=bookings.length;
+
+bookingCount.innerText=bookings.length;
+
+renderSearch(bookings);
+
+}
+
+window.deleteBooking = function(index){
+
+if(!isAdmin){
+
+alert('Только администратор');
+
+return;
+
+}
+
+bookings.splice(index,1);
+
+saveData();
+
+renderBookings();
+
+};
+function renderWaiters() {
+
+  waitersList.innerHTML = '';
+
+  waitersData.forEach((item, index) => {
+
+    const div = document.createElement('div');
+
+    div.className =
+      'bg-black/20 rounded-2xl p-4 flex justify-between items-center';
+
+    div.innerHTML = `
+      <span>${item.name} - ${item.status}</span>
+
+      <button onclick="deleteWaiter(${index})"
+      class="bg-red-500 hover:bg-red-400 px-3 py-1 rounded-lg">
+      ✕
+      </button>
+    `;
+
+    waitersList.appendChild(div);
+
+  });
+
+}
+window.deleteWaiter = function(index){
+
+  waitersData.splice(index,1);
+
+  saveWithExpiry('aral-waiters', waitersData);
+
+  renderWaiters();
+
+};
+
+function renderKitchen() {
+
+  kitchenList.innerHTML = '';
+
+  kitchenData.forEach((text, index) => {
+
+    const div = document.createElement('div');
+
+    div.className =
+      'flex justify-between items-center';
+
+    div.innerHTML = `
+      <span>• ${text}</span>
+
+      <button onclick="deleteKitchen(${index})"
+      class="bg-red-500 hover:bg-red-400 px-2 py-1 rounded-lg">
+      ✕
+      </button>
+    `;
+
+    kitchenList.appendChild(div);
+
+  });
+
+}
+window.deleteKitchen = function(index){
+
+  kitchenData.splice(index,1);
+
+  saveWithExpiry('aral-kitchen', kitchenData);
+
+  renderKitchen();
+
+};
+
+function renderNotifications() {
+
+  notificationList.innerHTML = '';
+
+  notificationsData.forEach((text, index) => {
+
+    const div = document.createElement('div');
+
+    div.className =
+      'flex justify-between items-center';
+
+    div.innerHTML = `
+      <span>🔔 ${text}</span>
+
+      <button onclick="deleteNotification(${index})"
+      class="bg-red-500 hover:bg-red-400 px-2 py-1 rounded-lg">
+      ✕
+      </button>
+    `;
+
+    notificationList.appendChild(div);
+
+  });
+
+}
+window.deleteNotification = function(index){
+
+  notificationsData.splice(index,1);
+
+  saveWithExpiry(
+    'aral-notifications',
+    notificationsData
+  );
+
+  renderNotifications();
+
+};
+
+function renderSearch(data){
+
+searchResults.innerHTML='';
+
+data.forEach(item=>{
+
+const card=document.createElement('div');
+
+card.className='bg-black/20 border border-white/10 rounded-2xl p-4';
+
+card.innerHTML=`
+
+<div class="flex justify-between items-center gap-4">
+
+<div>
+
+<h4 class="font-bold text-lg">
+${item.guest}
+</h4>
+
+<p class="text-slate-400">
+${item.house}
+</p>
+
+</div>
+
+<div class="text-cyan-300 font-bold">
+$${item.price}
+</div>
+
+</div>
+
+`;
+
+searchResults.appendChild(card);
+
+});
+
+}
+
+document.getElementById('login-btn').addEventListener('click',()=>{
+
+const password=document.getElementById('login-password').value;
+
+if(password===ADMIN_PASSWORD){
+
+isAdmin=true;
+
+document.getElementById('login-screen').style.display='none';
+
+alert('Добро пожаловать');
+
+}else{
+
+document.getElementById('login-error').classList.remove('hidden');
+
+}
+
+});
+
+document.getElementById('add-booking-btn').addEventListener('click',()=>{
+
+if(!isAdmin){
+
+alert('Только администратор');
+
+return;
+
+}
+
+const guest=prompt('Имя клиента');
+
+if(!guest) return;
+
+const house=prompt('Стол / заказ');
+
+if(!house) return;
+
+const date=prompt('Дата');
+
+if(!date) return;
+
+const price=prompt('Сумма');
+
+if(!price || isNaN(price)){
+
+alert('Введите число');
+
+return;
+
+}
+
+bookings.push({
+
+guest,
+house,
+date,
+status:'Новое',
+price:Number(price)
+
+});
+
+saveData();
+
+renderBookings();
+
+});
+
+document.getElementById('clear-btn').addEventListener('click',()=>{
+
+if(!isAdmin){
+
+alert('Только администратор');
+
+return;
+
+}
+
+if(confirm('Удалить все бронирования?')){
+
+bookings=[];
+
+saveData();
+
+renderBookings();
+
+}
+
+});
+
+searchInput.addEventListener('input',()=>{
+
+const value=searchInput.value.toLowerCase();
+
+const filtered=bookings.filter(item=>
+
+item.guest.toLowerCase().includes(value)
+||
+item.house.toLowerCase().includes(value)
+
+);
+
+renderSearch(filtered);
+
+});
+
+document.getElementById('edit-waiters').addEventListener('click',()=>{
+
+if(!isAdmin){
+alert('Только администратор');
+return;
+}
+
+const name = prompt('Имя официанта');
+if(!name) return;
+
+const status = prompt('Статус');
+if(!status) return;
+
+waitersData.push({
+  name,
+  status
+});
+
+saveWithExpiry(
+  'aral-waiters',
+  waitersData
+);
+
+renderWaiters();
+
+});
+
+document.getElementById('edit-kitchen').addEventListener('click',()=>{
+
+if(!isAdmin){
+alert('Только администратор');
+return;
+}
+
+const text = prompt('Статус кухни');
+if(!text) return;
+
+kitchenData.push(text);
+
+saveWithExpiry(
+  'aral-kitchen',
+  kitchenData
+);
+
+renderKitchen();
+
+});
+
+document.getElementById('edit-cash').addEventListener('click',()=>{
+
+if(!isAdmin){
+alert('Только администратор');
+return;
+}
+
+const amount = prompt('Введите сумму кассы');
+
+if(!amount || isNaN(amount)){
+return;
+}
+
+cashValue = Number(amount);
+
+saveWithExpiry(
+  'aral-cash',
+  cashValue
+);
+
+cashIncome.innerText = '$' + cashValue;
+
+});
+
+document.getElementById('edit-notifications').addEventListener('click',()=>{
+
+if(!isAdmin){
+alert('Только администратор');
+return;
+}
+
+const text = prompt('Введите уведомление');
+if(!text) return;
+
+notificationsData.push(text);
+
+saveWithExpiry(
+  'aral-notifications',
+  notificationsData
+);
+
+renderNotifications();
+
+});
+
+
+document.getElementById('theme-btn').addEventListener('click',()=>{
+
+document.body.classList.toggle('invert');
+
+});
+
+document.getElementById('demo-btn').addEventListener('click',()=>{
+
+alert('Демо CRM успешно запущено');
+
+});
+
+document.getElementById('scroll-btn').addEventListener('click',()=>{
+
+document.getElementById('crm-section').scrollIntoView({
+
+behavior:'smooth'
+
+});
+
+});
+
+document.getElementById('crm-btn').addEventListener('click',()=>{
+
+document.getElementById('crm-section').scrollIntoView({
+
+behavior:'smooth'
+
+});
+
+});
+
+document.addEventListener('keydown',(e)=>{
+
+if(e.key.toLowerCase()==='d'){
+
+document.body.classList.toggle('invert');
+
+}
+
+});
+cashIncome.innerText = '$' + cashValue;
+
+
+renderWaiters();
+renderKitchen();
+renderNotifications();
+renderBookings();
+
+});
+
+</script>
+
+</body>
+</html>
